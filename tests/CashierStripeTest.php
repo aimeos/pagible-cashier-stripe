@@ -105,8 +105,6 @@ class CashierStripeTest extends CashierTestAbstract
 
     public function testSubscriptionCheckoutPassesOptions(): void
     {
-        config()->set( 'cms.cashier.promotions', true );
-
         $checkout = new Checkout( null, Session::constructFrom( [
             'id' => 'cs_1',
             'url' => 'https://checkout.stripe.test/session',
@@ -128,6 +126,7 @@ class CashierStripeTest extends CashierTestAbstract
         $result = app( CashierStripe::class )->checkout( $user, [
             'access' => 'frontend.pro',
             'kind' => 'subscription',
+            'promotions' => true,
             'reference' => 'price_test',
             'url' => '/account',
         ] );

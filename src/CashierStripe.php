@@ -200,7 +200,8 @@ class CashierStripe extends CashierProvider
         $options = [
             'success_url' => $product['url'],
             'cancel_url' => $this->previous(),
-            'allow_promotion_codes' => (bool) config( 'cms.cashier.promotions' ),
+            // only checkouts of the application enable them, pricing elements never do
+            'allow_promotion_codes' => !empty( $product['promotions'] ),
         ];
 
         if( $product['kind'] === 'once' )

@@ -83,13 +83,7 @@ See the [Pagible Cashier guide](https://github.com/aimeos/pagible-cashier) for t
 
 ## Checkout
 
-Checkout opens Stripe's hosted checkout page. To let buyers enter promotion codes created in the Stripe dashboard, enable them in your `.env` file:
-
-```bash
-CMS_CASHIER_PROMOTIONS=true
-```
-
-Limit promotion codes to their products in the Stripe dashboard, otherwise a 100% code unlocks every product.
+Checkout opens Stripe's hosted checkout page. Buyers can enter promotion codes created in the Stripe dashboard if your application starts the checkout with `'promotions' => true` in the product data (see [Checkout from your application](https://github.com/aimeos/pagible-cashier#checkout-from-your-application)). Checkouts of pricing elements never accept promotion codes. Restrict codes to their products in the Stripe dashboard anyway, so a code for one product can't be used for another one that accepts codes.
 
 Checkouts made free by a 100% promotion code grant access too, with the Checkout session ID (`cs_...`) as payment source.
 
